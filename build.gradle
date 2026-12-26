@@ -42,12 +42,12 @@ dependencies {
 
 processResources {
 	def version = project.version
-	def freezelib_version = project.freezelib_version
 	inputs.property "version", version
+    inputs.property "fabric_api_version", fabric_api_version
 	inputs.property "freezelib_version", freezelib_version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version, "freezelib_version": freezelib_version
+		expand "version": version, "freezelib_version": freezelib_version, "fabric_api_version": fabric_api_version
 	}
 }
 

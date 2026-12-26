@@ -27,9 +27,9 @@
 	"mixins": [
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
-		"fabric-api": "*",
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.4.1",
+        "fabric-api": ">=${fabric_api_version}",
 		"freezelib": "${freezelib_version}"
 	}
 }

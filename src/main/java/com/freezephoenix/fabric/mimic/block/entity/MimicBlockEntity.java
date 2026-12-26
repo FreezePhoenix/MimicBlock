@@ -6,6 +6,7 @@ import com.freezephoenix.fabric.mimic.MimicPayload;
 import com.freezephoenix.fabric.mimic.gui.MimicMenu;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -25,6 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Map;
+import java.util.Set;
 
 public class MimicBlockEntity extends InventoryBetterBlockEntity<MimicBlockEntity> implements ExtendedMenuProvider<MimicPayload> {
 	public static final Identifier ID = Identifier.fromNamespaceAndPath("mimic", "mimic");
@@ -67,7 +71,7 @@ public class MimicBlockEntity extends InventoryBetterBlockEntity<MimicBlockEntit
 
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return this.saveCustomOnly(registries);
 	}
 

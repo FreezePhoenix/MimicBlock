@@ -18,6 +18,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -57,7 +58,7 @@ public final class MimicMenu extends SyncedGuiDescription {
 		setRootPanel(root);
 		setTitleVisible(true);
 		root.setSize(176, 114 + 9 + 9);
-		WItemSlot slot = WItemSlot.of(inventory, 0);
+		WItemSlot slot = WItemSlot.ofSingle(inventory, Slot.Section.CONTAINER, 0);
 		root.add(slot, 0, 7 + 8);
 		slot.setInputFilter((item) -> {
 			Block b = Block.byItem(item.getItem());

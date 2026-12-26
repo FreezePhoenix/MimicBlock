@@ -18,7 +18,7 @@ public class WBoundSlider extends WSlider {
 	public void setValues(int min, int max, int value) {
 		this.min = min;
 		this.max = max;
-		this.value = Mth.clamp(value, min, max);
+		this.value = Math.clamp(value, min, max);
 		updateValueCoordRatios();
 	}
 }

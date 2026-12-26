@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -24,9 +25,9 @@ public record MimicPayload(BlockPos pos, BlockState state) implements CustomPack
 			MimicBlockMod.MOD_ID,
 			"mimic"
 	));
-	public static final StreamCodec<ByteBuf, MimicPayload> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC,
+	public static final StreamCodec<RegistryFriendlyByteBuf, MimicPayload> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC,
 																						 MimicPayload::pos,
-																						 ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), MimicPayload::state,
+																						 Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, MimicPayload::state,
 																						 MimicPayload::new
 	);
 	@Override
